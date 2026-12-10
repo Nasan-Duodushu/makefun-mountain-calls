@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nine Bells of the Pass — an ASCII roguelike</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🔔 NINE BELLS OF THE PASS</h1>
+  <div id="subtitle">nine regions · one quest · gear gates the danger</div>
+</header>
+<main>
+  <section id="map-wrap">
+    <pre id="map" aria-label="ASCII map of the nine-region pass"></pre>
+    <div id="legend">
+      <span class="player">@ you</span><span class="quest">◆♪B quest</span><span class="shrine">* shrine</span>
+      <span class="ice">= ice (axe)</span><span class="chasm">O chasm (rope)</span><span class="dark">% dark (lantern)</span>
+      <span class="scree">: scree</span><span class="water">~ meltwater</span><span class="item">/&amp;!) gear</span>
+      <span class="foe">w A c g W foes</span>
+    </div>
+    <div id="overlay"></div>
+  </section>
+  <aside id="panel"></aside>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
