@@ -1,0 +1,73 @@
+/* Nine Bells of the Pass — parchment by day, indigo by night, ASCII always. */
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: #141a26; color: #e8e0c8;
+  font-family: ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace;
+}
+body.night { background: #0a0e1c; }
+header {
+  display: flex; align-items: baseline; gap: 18px; padding: 10px 18px 4px;
+}
+header h1 { margin: 0; font-size: 30px; letter-spacing: 2px; color: #ffd76a; text-shadow: 0 2px 0 #6b4e00; }
+#subtitle { color: #9fb4d8; font-size: 14px; }
+main { display: flex; gap: 14px; padding: 8px 14px 14px; align-items: flex-start; }
+#map-wrap { position: relative; flex: 0 0 auto; }
+#map {
+  margin: 0; padding: 12px 14px; background: #1d2739; border: 3px solid #ffd76a;
+  border-radius: 10px; font-size: 19px; line-height: 1.12; letter-spacing: 1px;
+  cursor: pointer; user-select: none; box-shadow: 0 8px 30px rgba(0,0,0,.5);
+}
+body.night #map { background: #10182e; border-color: #8fb7ff; }
+#legend { display: flex; flex-wrap: wrap; gap: 12px; padding: 8px 4px; font-size: 13px; }
+#panel {
+  flex: 1 1 auto; min-width: 320px; background: #1d2739; border: 2px solid #46587a;
+  border-radius: 10px; padding: 12px 16px; font-size: 14px; line-height: 1.45;
+}
+body.night #panel { background: #10182e; }
+#panel h3 { margin: 12px 0 4px; font-size: 13px; letter-spacing: 2px; color: #ffd76a; }
+.seed { color: #9fb4d8; } .seed b { color: #fff; font-size: 17px; }
+.region { font-size: 19px; font-weight: 700; color: #fff; margin-top: 2px; }
+.hp { color: #ff7a7a; letter-spacing: 1px; }
+.quest-line { font-size: 16px; color: #ffe9a8; font-weight: 700; }
+.clue { color: #bcd0f2; font-style: italic; margin-top: 3px; }
+.gear { color: #a8e6a1; }
+.intent { background: #26334f; border-left: 4px solid #ff9d5c; padding: 5px 9px; margin: 5px 0; border-radius: 4px; }
+.intent.calm { border-left-color: #5c7a5c; color: #a8c8a8; }
+.intent-name { color: #ffb37a; font-weight: 700; }
+.verbs button {
+  font: inherit; background: #ffd76a; color: #221a00; border: 0; border-radius: 6px;
+  padding: 6px 12px; margin-right: 7px; cursor: pointer; font-weight: 700;
+}
+.verbs button:hover { background: #ffe28f; }
+.keys { color: #9fb4d8; margin-top: 7px; font-size: 13px; }
+.log { color: #d8e2f4; font-size: 13px; }
+.log div { margin: 2px 0; }
+.credits { color: #7186a8; font-size: 12px; margin-top: 12px; }
+/* tile colours: meaning first */
+.player { color: #ffffff; background: #c0392b; font-weight: 900; border-radius: 2px; }
+.quest { color: #ffd76a; font-weight: 900; }
+.shrine { color: #7dffb0; font-weight: 900; }
+.rock { color: #55617a; } .peak { color: #cfe3ff; } .pine { color: #3f9e5f; }
+.road { color: #8a7a55; } .meadow { color: #b5c46a; } .ice { color: #9fe8ff; font-weight: 700; }
+.scree { color: #d8a05a; } .water { color: #4db2ff; font-weight: 700; }
+.chasm { color: #ff5c5c; font-weight: 900; } .dark { color: #b48cff; font-weight: 700; }
+.item { color: #7dffb0; font-weight: 900; }
+.foe { color: #ff6b6b; font-weight: 900; }
+.foe-wraith { color: #d8b4ff; } .foe-beast { color: #ff3b3b; background: #3a0d0d; }
+.edge { opacity: .75; }
+.region-num { color: #ffd76a; background: #3a2f10; font-weight: 900; border-radius: 2px; }
+#overlay {
+  position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+  background: rgba(8, 10, 18, .72); border-radius: 10px;
+}
+#overlay.show { display: flex; }
+.end-card {
+  background: #1d2739; border: 3px solid #ffd76a; border-radius: 12px;
+  padding: 26px 38px; text-align: center; box-shadow: 0 12px 44px rgba(0,0,0,.7);
+}
+.end-title { font-size: 32px; font-weight: 900; color: #ffd76a; letter-spacing: 1px; }
+.end-sub { color: #bcd0f2; margin: 8px 0 16px; font-size: 16px; }
+.end-card table { margin: 0 auto; border-collapse: collapse; font-size: 16px; text-align: left; }
+.end-card td { padding: 4px 14px; }
+.end-card td:first-child { color: #9fb4d8; }
+.end-keys { margin-top: 16px; color: #ffe9a8; font-weight: 700; }
